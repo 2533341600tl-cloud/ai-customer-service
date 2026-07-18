@@ -184,6 +184,8 @@ data: {"type":"token","content":"流程"}
 
 ...更多 token...
 
+data: {"type":"suggestions","data":["退货需要多长时间？","怎样查询退货进度？"]}
+
 data: {"type":"done","message_id":42}
 ```
 
@@ -193,8 +195,11 @@ data: {"type":"done","message_id":42}
 |------|------|------|
 | `references` | 检索到的知识来源 | `data`: Reference[] |
 | `token` | LLM 生成的文本片段 | `content`: string |
+| `suggestions` | 追问推荐问题列表 | `data`: string[] |
 | `done` | 流式生成完成 | `message_id`: int |
 | `error` | 错误信息 | `message`: string |
+
+> SSE 事件按顺序推送：`references` → `token` × N → `suggestions` → `done`
 
 ### 3.2 消息反馈
 
